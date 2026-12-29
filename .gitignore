@@ -1,0 +1,27 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+secrets/
+credentials/
+
+# Local data extracts and generated outputs
+data/
+exports/
+output/
+*.parquet
+*.delta
+
+# Notebook/runtime artefacts
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# OS/editor/temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.vscode/
