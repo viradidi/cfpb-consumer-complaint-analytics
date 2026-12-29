@@ -77,7 +77,9 @@ The notebook contains several useful controls, but the current source should not
 3. **ZIP handling:** the notebook applies state/prefix-specific checks to selected leading-zero ZIP values, nulls unresolved invalid patterns, and masks valid five-digit ZIP codes to a three-digit prefix plus `XX`.
 4. **Narrative minimisation:** the raw consumer complaint narrative is profiled and then dropped before the curated Silver table is written.
 5. **Gold load safety:** the stored procedure truncates and reloads multiple tables without an explicit transaction in the supplied script. Add failure-safe transaction/recovery handling before treating the load as production-hardened.
-6. **Fact reconciliation:** the procedure contains validation queries, but their results should be captured from a current Fabric run and retained as evidence.
+6. **Fact reconciliation:** the fact insert uses inner joins to all dimensions, so unmatched Silver rows can be absent from the fact. Use the supplied reconciliation queries as a release gate and investigate any differences.
+7. **SQL naming:** the supplied Gold scripts spell the response dimension column as `company_public_repsonse`. The DDL and load procedure are internally aligned, but this typo should be corrected with a coordinated schema change before the column becomes a stable interface.
+8. **Profiling expression:** the notebook's sent-date null profiling expression currently checks the received-date source column. Correct this and rerun the profiling cell.
 
 ## Report experience
 
@@ -113,6 +115,10 @@ The included [CFPB Summary of Product and Sub-product Changes (April 2017)](http
 - [Kaggle — Consumer Complaints dataset](https://www.kaggle.com/datasets/sebastienverpile/consumercomplaintsdata)
 - [CFPB — Summary of Product and Sub-product Changes](https://files.consumerfinance.gov/f/documents/201704_cfpb_Summary_of_Product_and_Sub-product_Changes.pdf)
 - [CFPB — Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
+
+## Engineering review
+
+A source-level review with prioritised remediation items is available in [docs/engineering-review.md](docs/engineering-review.md). It distinguishes verified implementation details from issues that still need a Fabric rerun or workspace export.
 
 ## Reproduction outline
 
