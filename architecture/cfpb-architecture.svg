@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">CFPB Consumer Complaint Analytics — Microsoft Fabric architecture</title>
+<desc id="desc">Logical architecture showing the historical Kaggle complaint dataset, Fabric Bronze Lakehouse landing, a verified PySpark Silver transformation notebook, SQL Gold dimensional warehouse, a report screenshot and workspace artefacts awaiting export. The pipeline, semantic model and deployment stages are marked as design or export-pending where their definitions are not in the repository.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#122B46"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28B7D7"/><stop offset="1" stop-color="#648BFA"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#159D83"/><stop offset="1" stop-color="#39C28B"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020817" flood-opacity=".28"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11 Z" fill="#69CBE7"/></marker>
+  <style>
+  .title{font:700 39px 'Segoe UI',Arial,sans-serif;fill:#F4F8FF}.subtitle{font:400 18px 'Segoe UI',Arial,sans-serif;fill:#AFC3D9}
+  .lane{font:700 15px 'Segoe UI',Arial,sans-serif;letter-spacing:1.6px;fill:#8FACC7}
+  .head{font:700 21px 'Segoe UI',Arial,sans-serif;fill:#F7FAFF}.body{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#D0DCEC}
+  .small{font:400 14px 'Segoe UI',Arial,sans-serif;fill:#AFC3D9}.tag{font:700 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1px}
+  .num{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#071525}.footHead{font:700 18px 'Segoe UI',Arial,sans-serif;fill:#F4F8FF}
+  .foot{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#C4D3E4}.arrowLabel{font:600 13px 'Segoe UI',Arial,sans-serif;fill:#C8D9E8}
+  </style>
+</defs>
+<rect width="1800" height="1120" fill="url(#bg)"/>
+<circle cx="1640" cy="70" r="270" fill="#2D6B98" opacity=".13"/><circle cx="65" cy="1090" r="300" fill="#149D9D" opacity=".08"/>
+<rect x="70" y="54" width="9" height="80" rx="4" fill="url(#accent)"/>
+<text x="105" y="91" class="title">CFPB Consumer Complaint Analytics</text>
+<text x="105" y="126" class="subtitle">Microsoft Fabric · PySpark Lakehouse engineering · SQL dimensional model · Power BI analytics</text>
+<rect x="1440" y="62" width="290" height="40" rx="20" fill="#183A58" stroke="#3D6B8F"/>
+<text x="1585" y="87" text-anchor="middle" class="tag" fill="#A8E1F1">LOGICAL SOLUTION ARCHITECTURE</text>
+
+<!-- Orchestration / release design -->
+<rect x="70" y="166" width="1660" height="105" rx="18" fill="#142E49" stroke="#416681" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="94" y="190" width="48" height="48" rx="13" fill="#1F5C83"/>
+<path d="M107 204h22M107 212h22M107 220h14" stroke="#DDF7FF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="164" y="208" class="head">Microsoft Fabric pipeline orchestration</text>
+<text x="164" y="237" class="body">Planned workflow: coordinate Bronze → Silver notebook execution → Gold load → semantic-model/report refresh</text>
+<rect x="1280" y="190" width="420" height="56" rx="12" fill="#352D29" stroke="#BA8A53" stroke-dasharray="6 5"/>
+<circle cx="1306" cy="218" r="6" fill="#E8B46D"/>
+<text x="1324" y="214" class="tag" fill="#F2CA94">PIPELINE DEFINITION</text>
+<text x="1324" y="234" class="small">Workspace item export pending</text>
+
+<!-- Flow lane labels -->
+<text x="78" y="324" class="lane">01 · SOURCE &amp; REFERENCE DATA</text>
+<text x="430" y="324" class="lane">02 · MICROSOFT FABRIC DATA ENGINEERING</text>
+<text x="1344" y="324" class="lane">03 · ANALYTICS</text>
+
+<!-- Source -->
+<rect x="70" y="354" width="285" height="330" rx="18" fill="#173A56" stroke="#318AB0" stroke-width="1.6" filter="url(#shadow)"/>
+<circle cx="101" cy="391" r="17" fill="#45B5D0"/><text x="101" y="396" text-anchor="middle" class="num">1</text>
+<text x="129" y="398" class="head">Source data</text>
+<text x="94" y="443" class="body">Historical CFPB complaints</text>
+<text x="94" y="470" class="small">Kaggle dataset snapshot</text>
+<rect x="94" y="493" width="236" height="1" fill="#47718C"/>
+<text x="94" y="524" class="body">Reference assets</text>
+<text x="94" y="553" class="small">• Product / sub-product maps</text>
+<text x="94" y="580" class="small">• Issue / sub-issue maps</text>
+<text x="94" y="607" class="small">• CFPB taxonomy change PDF</text>
+<text x="94" y="634" class="small">• ZIP / state validation references</text>
+<rect x="94" y="652" width="122" height="22" rx="11" fill="#1B665A"/>
+<text x="155" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">SOURCE REF</text>
+
+<!-- Bronze -->
+<rect x="430" y="354" width="250" height="330" rx="18" fill="#173A56" stroke="#4A789A" stroke-width="1.6" filter="url(#shadow)"/>
+<circle cx="461" cy="391" r="17" fill="#48B7D0"/><text x="461" y="396" text-anchor="middle" class="num">2</text>
+<text x="489" y="398" class="head">Bronze</text>
+<text x="454" y="443" class="body">Lakehouse landing</text>
+<text x="454" y="476" class="small">Raw CSV expected at:</text>
+<text x="454" y="504" class="small">Files/bronze/</text>
+<text x="454" y="527" class="small">consumer_complaints/</text>
+<text x="454" y="550" class="small">Consumer_Complaints.csv</text>
+<rect x="454" y="576" width="202" height="1" fill="#47718C"/>
+<text x="454" y="606" class="small">Landing/source export is</text>
+<text x="454" y="628" class="small">not included in this repo.</text>
+<rect x="454" y="652" width="160" height="22" rx="11" fill="#4B3F2B" stroke="#A67B47" stroke-dasharray="4 3"/>
+<text x="534" y="667" text-anchor="middle" class="tag" fill="#F0C990">LANDING PENDING</text>
+
+<!-- Silver -->
+<rect x="750" y="354" width="270" height="330" rx="18" fill="#143D4A" stroke="#28A98E" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="781" cy="391" r="17" fill="#43C39E"/><text x="781" y="396" text-anchor="middle" class="num">3</text>
+<text x="809" y="398" class="head">Silver</text>
+<text x="774" y="443" class="body">PySpark Fabric notebook</text>
+<text x="774" y="476" class="small">• Parse and validate dates</text>
+<text x="774" y="503" class="small">• Standardise product / issue</text>
+<text x="774" y="530" class="small">• Clean company / geography</text>
+<text x="774" y="557" class="small">• Mask ZIP codes</text>
+<text x="774" y="584" class="small">• Remove narrative from Silver</text>
+<text x="774" y="611" class="small">• Quarantine date-sequence fails</text>
+<rect x="774" y="652" width="172" height="22" rx="11" fill="#1B665A"/>
+<text x="860" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">NOTEBOOK INCLUDED</text>
+
+<!-- Gold -->
+<rect x="1088" y="354" width="224" height="330" rx="18" fill="#3A3428" stroke="#C99A4F" stroke-width="1.7" filter="url(#shadow)"/>
+<circle cx="1119" cy="391" r="17" fill="#E8B96A"/><text x="1119" y="396" text-anchor="middle" class="num">4</text>
+<text x="1147" y="398" class="head">Gold</text>
+<text x="1112" y="443" class="body">SQL Warehouse</text>
+<text x="1112" y="476" class="small">7 dimensions</text>
+<text x="1112" y="503" class="small">1 complaint fact</text>
+<text x="1112" y="542" class="small">Date / product / issue</text>
+<text x="1112" y="569" class="small">Company / location / channel</text>
+<text x="1112" y="596" class="small">Response / complaint measures</text>
+<rect x="1112" y="652" width="150" height="22" rx="11" fill="#1B665A"/>
+<text x="1187" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">SQL INCLUDED</text>
+
+<!-- Semantic -->
+<rect x="1374" y="354" width="160" height="330" rx="18" fill="#282F54" stroke="#788CE5" stroke-width="1.6" filter="url(#shadow)"/>
+<circle cx="1405" cy="391" r="17" fill="#8EA2F5"/><text x="1405" y="396" text-anchor="middle" class="num">5</text>
+<text x="1433" y="398" class="head">Model</text>
+<text x="1398" y="443" class="body">Semantic</text>
+<text x="1398" y="467" class="body">relationships</text>
+<text x="1398" y="510" class="small">Measures</text>
+<text x="1398" y="537" class="small">Date roles</text>
+<text x="1398" y="564" class="small">Model storage</text>
+<text x="1398" y="591" class="small">mode to verify</text>
+<rect x="1398" y="652" width="110" height="22" rx="11" fill="#4B3F2B" stroke="#A67B47" stroke-dasharray="4 3"/>
+<text x="1453" y="667" text-anchor="middle" class="tag" fill="#F0C990">EXPORT PENDING</text>
+
+<!-- Report -->
+<rect x="1570" y="354" width="160" height="330" rx="18" fill="#262F55" stroke="#788CE5" stroke-width="1.6" filter="url(#shadow)"/>
+<circle cx="1601" cy="391" r="17" fill="#8EA2F5"/><text x="1601" y="396" text-anchor="middle" class="num">6</text>
+<text x="1629" y="398" class="head">Report</text>
+<text x="1594" y="443" class="body">Power BI</text>
+<text x="1594" y="485" class="small">KPI cards</text>
+<text x="1594" y="512" class="small">State / year slicers</text>
+<text x="1594" y="539" class="small">Product / company</text>
+<text x="1594" y="566" class="small">Response trend</text>
+<text x="1594" y="593" class="small">Complaint trend</text>
+<rect x="1594" y="652" width="112" height="22" rx="11" fill="#1B665A"/>
+<text x="1650" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">SCREENSHOT</text>
+
+<!-- arrows -->
+<path d="M355 518 H416" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M680 518 H736" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1020 518 H1074" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1312 518 H1360" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1534 518 H1556" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- Data quality band -->
+<rect x="70" y="730" width="1660" height="180" rx="18" fill="#132D49" stroke="#416681" stroke-width="1.4"/>
+<text x="100" y="772" class="footHead">Engineering controls visible in the supplied source</text>
+<rect x="100" y="796" width="370" height="86" rx="12" fill="#173B52" stroke="#397D91"/>
+<text x="122" y="828" class="tag" fill="#9CE5E8">DATA QUALITY</text>
+<text x="122" y="855" class="foot">Date-sequence checks and reject tagging</text>
+<rect x="500" y="796" width="370" height="86" rx="12" fill="#173B52" stroke="#397D91"/>
+<text x="522" y="828" class="tag" fill="#9CE5E8">DATA STANDARDISATION</text>
+<text x="522" y="855" class="foot">Taxonomy harmonisation and ZIP masking</text>
+<rect x="900" y="796" width="370" height="86" rx="12" fill="#173B52" stroke="#397D91"/>
+<text x="922" y="828" class="tag" fill="#9CE5E8">PRIVACY-AWARE CURATION</text>
+<text x="922" y="855" class="foot">Complaint narrative removed from Silver</text>
+<rect x="1300" y="796" width="400" height="86" rx="12" fill="#3A3027" stroke="#A67B47" stroke-dasharray="5 4"/>
+<text x="1322" y="828" class="tag" fill="#F0C990">PRODUCTION HARDENING</text>
+<text x="1322" y="855" class="foot">Null-date quarantine, transactions and reruns</text>
+
+<!-- Promotion -->
+<rect x="70" y="944" width="1660" height="102" rx="18" fill="#142E49" stroke="#416681" stroke-width="1.4"/>
+<text x="100" y="983" class="footHead">Environment promotion</text>
+<rect x="380" y="965" width="220" height="48" rx="10" fill="#1C4B69" stroke="#5B89AA"/>
+<text x="490" y="995" text-anchor="middle" class="body">DEV workspace</text>
+<path d="M620 989 H840" stroke="#A8B7CB" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+<rect x="865" y="965" width="220" height="48" rx="10" fill="#1C4B69" stroke="#5B89AA"/>
+<text x="975" y="995" text-anchor="middle" class="body">PROD workspace</text>
+<text x="1120" y="982" class="small">Promotion strategy and deployment evidence</text>
+<text x="1120" y="1006" class="small">are not part of the current source export.</text>
+<rect x="1470" y="965" width="230" height="48" rx="10" fill="#352D29" stroke="#BA8A53" stroke-dasharray="5 4"/>
+<text x="1585" y="995" text-anchor="middle" class="tag" fill="#F2CA94">EVIDENCE PENDING</text>
+
+<text x="78" y="1080" class="small">Solid green tags = source/evidence included · Dashed amber tags = workspace definition or operational evidence still to export · Logical design, not deployment attestation</text>
+<text x="1720" y="1080" text-anchor="end" class="small">CFPB · Microsoft Fabric · Portfolio architecture</text>
+</svg>
