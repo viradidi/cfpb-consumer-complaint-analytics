@@ -2,7 +2,7 @@
 
 **Review date:** 29 December 2026  
 **Scope:** The eight source files in the initial local handover, the committed Fabric notebook and the two supplied Gold SQL scripts.  
-**Execution status:** Static source review only. No Fabric notebook, Warehouse, pipeline, semantic model or Power BI report was executed or refreshed during this review.
+**Execution status:** Static source review plus review of two supplied Fabric UI captures. The captures show one successful pipeline run and the semantic-model table/relationship view. No fresh pipeline run, notebook rerun, Warehouse query, model edit or report refresh was performed as part of this source review.
 
 These findings are intended to guide the next hardening pass. They are not claims that the project has failed in production.
 
@@ -63,7 +63,11 @@ Validate their behaviour under the State and Year slicers and reconcile them to 
 
 ### 8. Workspace definitions are not yet represented in the repository
 
-The initial local folder did not contain the pipeline item definition, semantic-model definition or editable Power BI report export. Add these when exported from Fabric, together with a current pipeline run, model relationship/measure evidence, report file and DEV-to-PROD promotion record.
+The supplied Fabric captures now show:
+- One pipeline run with overall status **Succeeded** and all five listed activities succeeded.
+- The semantic model in viewing mode, with `fact_complaint`, seven dimension tables, `_measures` and four named measures visible.
+
+See [fabric-workspace-evidence.md](fabric-workspace-evidence.md) for the exact observed objects and limitations. These screenshots are operational/UI evidence only. The pipeline item definition and settings, full semantic-model metadata (including relationship properties and DAX expressions), and editable report export are still not represented in the repository. Export them from Fabric/Power BI Desktop and review them before making configuration or KPI-correctness claims.
 
 ## Recommended order
 
@@ -71,7 +75,7 @@ The initial local folder did not contain the pipeline item definition, semantic-
 2. Make quarantine and ZIP-quality outcomes countable and auditable.
 3. Fix the Gold response-column spelling using a coordinated schema change if already deployed.
 4. Harden full-refresh recovery and add explicit unmatched-dimension checks.
-5. Export the pipeline, semantic model and report; document the KPI definitions and deployment evidence.
+5. Export the pipeline definition, semantic model PBIP/TMDL and editable report; document the KPI definitions and reconcile them to Gold SQL. The successful run and visible model structure are now recorded, but the screenshots do not replace these exports.
 
 ## Notebook output handling
 
