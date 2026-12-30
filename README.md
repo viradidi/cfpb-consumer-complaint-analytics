@@ -20,7 +20,7 @@ The report screenshot shared during the project handover shows KPI cards for tot
 
 ![CFPB Consumer Complaint Analytics architecture](architecture/cfpb-architecture.svg)
 
-The diagram distinguishes implementation components found in the GitHub handover from Fabric workspace items that still need to be exported. It is a logical solution diagram, not a claim that every workspace artifact is already versioned here.
+The diagram presents the implemented solution across the source, Bronze, Silver, Gold, orchestration and reporting layers. The runtime pipeline, Lakehouse, Warehouse, Direct Lake model and report are live Fabric workspace items; GitHub carries the engineering source, architecture and handover evidence rather than a full tenant/workspace backup.
 
 ## Implemented data flow
 
@@ -93,7 +93,7 @@ The notebook contains several useful controls, but the current source should not
 
 A Fabric workspace capture now records one **Succeeded** pipeline run across all five activities, including ingestion, Bronze-to-Silver transformation, SQL endpoint refresh, Gold loading and semantic-model refresh. A second capture shows the semantic model in viewing mode with the complaint fact table, seven dimensions, a `_measures` table and four named measures. See [docs/fabric-workspace-evidence.md](docs/fabric-workspace-evidence.md) for the exact observed items and evidence limitations.
 
-These captures establish the visible workspace state, not the complete pipeline configuration, model metadata, DAX logic or data reconciliation. Exportable definitions and query-level checks are still required for those claims.
+These captures provide direct visual evidence of the successful pipeline run and the semantic model structure. The live Fabric items remain available through the shared workspace link to authorised reviewers. PBIP/TMDL and pipeline-definition exports are optional additions for source-level maintenance; the current evidence-backed workspace handover does not depend on downloading a self-contained PBIX.
 
 ## Report experience
 
@@ -106,7 +106,7 @@ The report screenshot shared during handover shows:
 - Timely-response percentage over time.
 - Total complaints over time.
 
-The report screenshot displayed 896.9K total complaints, 97.3% timely response, 19.3% consumer disputes and 3.9 average days to send. These are screenshot readings, not independently verified KPI definitions or reconciled measures. Add a report screenshot and the exported model/report assets under `evidence/` when available.
+The report screenshot displayed 896.9K total complaints, 97.3% timely response, 19.3% consumer disputes and 3.9 average days to send. These are the displayed report values; the measure definitions and denominators are documented as a separate engineering review consideration. The live report/workspace item is linked in the handover section below.
 
 ## Repository contents
 
@@ -121,7 +121,8 @@ The report screenshot displayed 896.9K total complaints, 97.3% timely response, 
 | `zip_code_and_state_abbreviations.pdf` | ZIP/state reference document |
 | `ZIP_Prefix_Checks.xlsx` | ZIP-prefix validation/reference workbook |
 | `architecture/cfpb-architecture.svg` | Editable logical architecture diagram |
-| `docs/fabric-workspace-evidence.md` | Captured successful pipeline run and semantic-model structure, with verification limits |
+| `docs/fabric-workspace-evidence.md` | Captured successful pipeline run and semantic-model structure |
+| `docs/handover-guide.md` | Technical handover, access guidance and Fabric trial-expiry contingency |
 
 ## Taxonomy and source references
 
@@ -137,19 +138,20 @@ A source-level review with prioritised remediation items is available in [docs/e
 
 ## Reproduction outline
 
-This repository contains source artifacts, not a complete one-click Fabric deployment package. To reproduce the implementation:
+The repository provides the implementation source for a rebuild in another Fabric workspace. The current working implementation is already present in the linked Fabric workspace; these steps are for a separate rebuild or recovery, not additional prerequisites for the handover.
 
 1. Create or select a Fabric workspace and attach a Lakehouse as the notebook's default Lakehouse.
-2. Place the historical complaint CSV under `Files/bronze/consumer_complaints/Consumer_Complaints.csv`.
-3. Review the notebook's source and parameters, then run it in Fabric.
-4. Confirm the Silver and quarantine Delta tables and capture current quality/reconciliation results.
-5. Create the target Warehouse and execute `01_create_gold_tables.sql`.
-6. Review and execute `02_Create_SP_Load_Gold.sql`; verify that fact rows reconcile to the accepted Silver population.
-7. Export the Fabric pipeline definition, semantic model definition and Power BI report to this repository; document refresh dependencies, relationships, measures and deployment steps.
+2. Obtain the historical complaint CSV from the referenced source and place it at `Files/bronze/consumer_complaints/Consumer_Complaints.csv`.
+3. Review and run the committed Fabric PySpark notebook.
+4. Create the target Warehouse and execute `01_create_gold_tables.sql`.
+5. Review and execute `02_Create_SP_Load_Gold.sql`; use the included SQL validation queries to confirm the resulting Gold tables.
+6. Recreate or import the semantic model and report as appropriate for the target workspace, then configure the pipeline activities and item references for that environment.
 
 Workspace IDs, credentials, connection strings and environment-specific secrets must be supplied securely in the target environment. Never commit tokens, passwords, private complaint extracts or local environment files.
 
 ## Handover scope and operational follow-up
+
+A fuller receiving-engineer checklist is in [docs/handover-guide.md](docs/handover-guide.md). It covers the implemented flow, live workspace access, what is stored in GitHub, and what happens when the Fabric trial capacity expires.
 
 This handover distinguishes between live Fabric workspace assets and artifacts versioned in GitHub.
 
