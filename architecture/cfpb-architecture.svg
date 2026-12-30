@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
 <title id="title">CFPB Consumer Complaint Analytics — Microsoft Fabric architecture</title>
-<desc id="desc">Logical architecture showing the historical Kaggle complaint dataset, Fabric Bronze Lakehouse landing, a verified PySpark Silver transformation notebook, SQL Gold dimensional warehouse, a report screenshot and workspace artefacts awaiting export. The pipeline, semantic model and deployment stages are marked as design or export-pending where their definitions are not in the repository.</desc>
+<desc id="desc">Logical architecture showing the historical Kaggle complaint dataset, Fabric Bronze Lakehouse landing, PySpark Silver transformation notebook, SQL Gold dimensional warehouse, a successfully executed Fabric pipeline, a captured Direct Lake semantic model and the Power BI reporting layer. Runtime items are hosted in the Fabric workspace; source and visual handover evidence are in GitHub.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071525"/><stop offset="1" stop-color="#122B46"/></linearGradient>
   <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28B7D7"/><stop offset="1" stop-color="#648BFA"/></linearGradient>
@@ -29,11 +29,11 @@
 <rect x="94" y="190" width="48" height="48" rx="13" fill="#1F5C83"/>
 <path d="M107 204h22M107 212h22M107 220h14" stroke="#DDF7FF" stroke-width="2.4" stroke-linecap="round"/>
 <text x="164" y="208" class="head">Microsoft Fabric pipeline orchestration</text>
-<text x="164" y="237" class="body">Planned workflow: coordinate Bronze → Silver notebook execution → Gold load → semantic-model/report refresh</text>
+<text x="164" y="237" class="body">Successful run captured: ingest → Silver → SQL endpoint refresh → Gold load → model refresh</text>
 <rect x="1280" y="190" width="420" height="56" rx="12" fill="#1B665A" stroke="#2CA98F"/>
 <circle cx="1306" cy="218" r="6" fill="#E8B46D"/>
-<text x="1324" y="214" class="tag" fill="#F2CA94">PIPELINE DEFINITION</text>
-<text x="1324" y="234" class="small">Workspace item export pending</text>
+<text x="1324" y="214" class="tag" fill="#A8F1D9">PIPELINE RUN CAPTURED</text>
+<text x="1324" y="234" class="small">All five visible activities succeeded</text>
 
 <!-- Flow lane labels -->
 <text x="78" y="324" class="lane">01 · SOURCE &amp; REFERENCE DATA</text>
@@ -68,7 +68,7 @@
 <text x="454" y="606" class="small">Landing/source export is</text>
 <text x="454" y="628" class="small">not included in this repo.</text>
 <rect x="454" y="652" width="160" height="22" rx="11" fill="#4B3F2B" stroke="#A67B47" stroke-dasharray="4 3"/>
-<text x="534" y="667" text-anchor="middle" class="tag" fill="#F0C990">LANDING PENDING</text>
+<text x="534" y="667" text-anchor="middle" class="tag" fill="#F0C990">RAW DATA EXCLUDED</text>
 
 <!-- Silver -->
 <rect x="750" y="354" width="270" height="330" rx="18" fill="#143D4A" stroke="#28A98E" stroke-width="1.8" filter="url(#shadow)"/>
@@ -101,14 +101,14 @@
 <rect x="1374" y="354" width="160" height="330" rx="18" fill="#282F54" stroke="#788CE5" stroke-width="1.6" filter="url(#shadow)"/>
 <circle cx="1405" cy="391" r="17" fill="#8EA2F5"/><text x="1405" y="396" text-anchor="middle" class="num">5</text>
 <text x="1433" y="398" class="head">Model</text>
-<text x="1398" y="443" class="body">Semantic</text>
-<text x="1398" y="467" class="body">relationships</text>
-<text x="1398" y="510" class="small">Measures</text>
-<text x="1398" y="537" class="small">Date roles</text>
-<text x="1398" y="564" class="small">Model storage</text>
-<text x="1398" y="591" class="small">mode to verify</text>
-<rect x="1398" y="652" width="110" height="22" rx="11" fill="#4B3F2B" stroke="#A67B47" stroke-dasharray="4 3"/>
-<text x="1453" y="667" text-anchor="middle" class="tag" fill="#F0C990">EXPORT PENDING</text>
+<text x="1398" y="443" class="body">Direct Lake</text>
+<text x="1398" y="467" class="body">model</text>
+<text x="1398" y="510" class="small">1 fact + 7 dims</text>
+<text x="1398" y="537" class="small">Relationship view</text>
+<text x="1398" y="564" class="small">4 visible measures</text>
+<text x="1398" y="591" class="small">Structure captured</text>
+<rect x="1398" y="652" width="110" height="22" rx="11" fill="#1B665A"/>
+<text x="1453" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">MODEL CAPTURED</text>
 
 <!-- Report -->
 <rect x="1570" y="354" width="160" height="330" rx="18" fill="#262F55" stroke="#788CE5" stroke-width="1.6" filter="url(#shadow)"/>
@@ -121,7 +121,7 @@
 <text x="1594" y="566" class="small">Response trend</text>
 <text x="1594" y="593" class="small">Complaint trend</text>
 <rect x="1594" y="652" width="112" height="22" rx="11" fill="#1B665A"/>
-<text x="1650" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">SCREENSHOT</text>
+<text x="1650" y="667" text-anchor="middle" class="tag" fill="#A8F1D9">LIVE ITEM LINK</text>
 
 <!-- arrows -->
 <path d="M355 518 H416" fill="none" stroke="#69CBE7" stroke-width="3" marker-end="url(#arrow)"/>
@@ -143,7 +143,7 @@
 <text x="922" y="828" class="tag" fill="#9CE5E8">PRIVACY-AWARE CURATION</text>
 <text x="922" y="855" class="foot">Complaint narrative removed from Silver</text>
 <rect x="1300" y="796" width="400" height="86" rx="12" fill="#3A3027" stroke="#A67B47" stroke-dasharray="5 4"/>
-<text x="1322" y="828" class="tag" fill="#F0C990">PRODUCTION HARDENING</text>
+<text x="1322" y="828" class="tag" fill="#F0C990">DISCLOSED FOLLOW-UP</text>
 <text x="1322" y="855" class="foot">Null-date quarantine, transactions and reruns</text>
 
 <!-- Promotion -->
@@ -155,10 +155,10 @@
 <rect x="865" y="965" width="220" height="48" rx="10" fill="#1C4B69" stroke="#5B89AA"/>
 <text x="975" y="995" text-anchor="middle" class="body">PROD workspace</text>
 <text x="1120" y="982" class="small">Promotion strategy and deployment evidence</text>
-<text x="1120" y="1006" class="small">are not part of the current source export.</text>
+<text x="1120" y="1006" class="small">are optional future work, not part of this handover.</text>
 <rect x="1470" y="965" width="230" height="48" rx="10" fill="#352D29" stroke="#BA8A53" stroke-dasharray="5 4"/>
-<text x="1585" y="995" text-anchor="middle" class="tag" fill="#F2CA94">EVIDENCE PENDING</text>
+<text x="1585" y="995" text-anchor="middle" class="tag" fill="#F2CA94">FUTURE OPTIONAL</text>
 
-<text x="78" y="1080" class="small">Solid green tags = source/evidence included · Dashed amber tags = workspace definition or operational evidence still to export · Logical design, not deployment attestation</text>
+<text x="78" y="1080" class="small">Green tags = source or captured workspace evidence · Amber tags = raw data intentionally excluded or disclosed follow-up · Logical architecture with observed workspace evidence</text>
 <text x="1720" y="1080" text-anchor="end" class="small">CFPB · Microsoft Fabric · Portfolio architecture</text>
 </svg>
