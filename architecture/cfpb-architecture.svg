@@ -30,7 +30,7 @@
 <path d="M107 204h22M107 212h22M107 220h14" stroke="#DDF7FF" stroke-width="2.4" stroke-linecap="round"/>
 <text x="164" y="208" class="head">Microsoft Fabric pipeline orchestration</text>
 <text x="164" y="237" class="body">Planned workflow: coordinate Bronze → Silver notebook execution → Gold load → semantic-model/report refresh</text>
-<rect x="1280" y="190" width="420" height="56" rx="12" fill="#352D29" stroke="#BA8A53" stroke-dasharray="6 5"/>
+<rect x="1280" y="190" width="420" height="56" rx="12" fill="#1B665A" stroke="#2CA98F"/>
 <circle cx="1306" cy="218" r="6" fill="#E8B46D"/>
 <text x="1324" y="214" class="tag" fill="#F2CA94">PIPELINE DEFINITION</text>
 <text x="1324" y="234" class="small">Workspace item export pending</text>
