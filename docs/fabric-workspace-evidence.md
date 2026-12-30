@@ -46,17 +46,17 @@ The model diagram displays the fact table with the descriptive dimensions and re
 
 This confirms the model and these named objects are present in the captured workspace view. The screenshot alone does not verify every relationship's cardinality, active state or filter direction, nor the DAX definitions and KPI denominators.
 
-## 3. Direct Lake export note
+## 3. Live workspace handover
 
-The model is using Direct Lake. A self-contained PBIX model/data download is therefore not the right source-control artifact. Export the semantic-model definition as a Power BI Project (PBIP/TMDL) from Power BI Desktop live editing, or provide the TMDL definitions, so that tables, relationships and measures can be reviewed from source.
+The working pipeline, Lakehouse/Warehouse processing, Direct Lake semantic model and report are operated in the Fabric workspace. The shared workspace item link is included in the README and [handover guide](handover-guide.md). Access depends on the recipient's Microsoft tenant permissions and the workspace's capacity entitlement.
 
-## 4. Remaining verification
+A self-contained PBIX model/data download is not required for this Direct Lake handover. PBIP/TMDL and pipeline-definition exports may be added later if a receiving engineer needs to maintain the model or pipeline definitions from source control.
 
-1. Export the pipeline definition and parameters/settings.
-2. Export the semantic model definition (PBIP/TMDL) and review relationships, storage mode and DAX measures.
-3. Add the editable report project and report-page screenshots.
-4. Capture current Silver-to-Gold row reconciliation and KPI-to-Gold SQL validation results.
-5. Record deployment/promotion configuration only for environments that have actually been deployed.
+## 4. Handover interpretation
+
+The captures supplement the committed notebook, Gold SQL scripts, architecture diagram, source references and engineering review. Together these provide the GitHub-facing handover pack and an auditable record of the visible Fabric workspace state.
+
+The screenshots are intentionally evidence captures rather than substitutes for the live items. A recipient who needs to interact with the solution should use the shared Fabric link after being granted workspace/item access. A recipient who only needs to review the implementation can use the repository's source, documentation and screenshots.
 
 ## Evidence limitations
 
