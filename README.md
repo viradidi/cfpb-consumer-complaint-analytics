@@ -83,6 +83,14 @@ The notebook contains several useful controls, but the current source should not
 
 ## Fabric workspace evidence
 
+### Successful pipeline run
+
+![Fabric pipeline run showing all five activities succeeded](docs/evidence/pipeline-run-succeeded.webp)
+
+### Direct Lake semantic model
+
+![Fabric semantic-model relationship diagram](docs/evidence/semantic-model-diagram.webp)
+
 A Fabric workspace capture now records one **Succeeded** pipeline run across all five activities, including ingestion, Bronze-to-Silver transformation, SQL endpoint refresh, Gold loading and semantic-model refresh. A second capture shows the semantic model in viewing mode with the complaint fact table, seven dimensions, a `_measures` table and four named measures. See [docs/fabric-workspace-evidence.md](docs/fabric-workspace-evidence.md) for the exact observed items and evidence limitations.
 
 These captures establish the visible workspace state, not the complete pipeline configuration, model metadata, DAX logic or data reconciliation. Exportable definitions and query-level checks are still required for those claims.
