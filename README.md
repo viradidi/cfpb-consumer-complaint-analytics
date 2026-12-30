@@ -2,7 +2,7 @@
 
 An independent Microsoft Fabric analytics engineering project that transforms a historical Consumer Financial Protection Bureau (CFPB) complaint dataset into curated complaint-level data and a dimensional reporting layer.
 
-**Project status:** The Fabric implementation is present in the workspace. This repository contains the Bronze-to-Silver notebook source, Gold SQL scripts and reference assets. A successful pipeline run and the semantic-model structure have now been captured and documented in [Fabric workspace evidence](docs/fabric-workspace-evidence.md); the pipeline definition, semantic-model definition and editable report still need to be exported for source control.
+**Project status: Handover-ready.** The working solution is implemented in Microsoft Fabric. This repository provides the engineering handover materials: notebook and SQL source, architecture, reference assets, a successful pipeline-run capture, and semantic-model structure evidence. The live Fabric workspace remains the execution environment for the pipeline, Direct Lake semantic model and report. PBIP/TMDL or pipeline-definition exports may be added as deeper source-control supplements, but are not prerequisites for this evidence-backed workspace handover.
 
 ## Business objective
 
@@ -149,15 +149,25 @@ This repository contains source artifacts, not a complete one-click Fabric deplo
 
 Workspace IDs, credentials, connection strings and environment-specific secrets must be supplied securely in the target environment. Never commit tokens, passwords, private complaint extracts or local environment files.
 
-## Remaining portfolio evidence
+## Handover scope and operational follow-up
 
-The following should be added after export from the Fabric workspace:
+This handover distinguishes between live Fabric workspace assets and artifacts versioned in GitHub.
 
-- Pipeline definition and configuration export; a successful run is now captured, but failure/retry/recovery behaviour still needs evidence.
-- Semantic-model PBIP/TMDL export to inspect complete relationships, DAX formulas and storage mode beyond the visible model screenshot.
-- Editable Power BI report project and report-page screenshots committed to the repository.
-- Current Gold validation outputs and Silver-to-Gold/KPI reconciliation evidence.
-- DEV-to-PROD promotion/deployment evidence, if that workflow is implemented.
+**Included in this handover**
+- Fabric implementation source: Bronze-to-Silver notebook and Gold DDL/load SQL.
+- Logical architecture, source/taxonomy references and engineering review.
+- Captured successful pipeline execution across all five visible activities.
+- Captured Direct Lake semantic-model structure, including the fact table, dimensions and visible measure names.
+- Report experience documented in this README.
+
+**Workspace-resident components**
+- The Fabric pipeline, Direct Lake semantic model and Power BI report are operated in the Fabric workspace. A self-contained PBIX data/model download is not expected for Direct Lake.
+- The screenshots evidence the observed workspace state; they do not replace the live Fabric items. A receiving engineer should be granted workspace/item access to operate or inspect those assets.
+- PBIP/TMDL and pipeline-definition exports are optional source-control supplements for deeper model/pipeline maintenance, not handover blockers.
+
+**Known engineering follow-up**
+
+The caveats in [docs/engineering-review.md](docs/engineering-review.md)—including null-date classification, ZIP auditability, full-refresh recovery, dimension-join reconciliation and KPI definition checks—are disclosed follow-up work. They should be addressed before claiming production-grade hardening, but do not invalidate the evidence-backed handover of the current implementation. Record ownership, access, schedule and deployment details in the receiving team's operational runbook as part of acceptance.
 
 **Project type:** Independent portfolio project  
 **Primary platform:** Microsoft Fabric  
