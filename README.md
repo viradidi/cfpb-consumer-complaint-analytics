@@ -161,6 +161,7 @@ This handover distinguishes between live Fabric workspace assets and artifacts v
 - Report experience documented in this README.
 
 **Workspace-resident components**
+- **Live Fabric workspace item:** [Open the shared Fabric item](https://app.fabric.microsoft.com/links/W4UcaxtUPD?ctid=dc78956f-8c91-443d-bc5f-b2fa60afcac3&pbi_source=linkShare). This is a tenant-scoped share link supplied for the handover; the recipient must have the required Microsoft Fabric permissions.
 - The Fabric pipeline, Direct Lake semantic model and Power BI report are operated in the Fabric workspace. A self-contained PBIX data/model download is not expected for Direct Lake.
 - The screenshots evidence the observed workspace state; they do not replace the live Fabric items. A receiving engineer should be granted workspace/item access to operate or inspect those assets.
 - PBIP/TMDL and pipeline-definition exports are optional source-control supplements for deeper model/pipeline maintenance, not handover blockers.
