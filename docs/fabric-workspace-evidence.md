@@ -7,6 +7,8 @@ This note records what is directly visible in the Fabric evidence. It does not r
 
 ## 1. Pipeline execution
 
+![Fabric pipeline run showing all five activities succeeded](evidence/pipeline-run-succeeded.webp)
+
 The Fabric pipeline run view shows an overall **Succeeded** status. All five listed activities show **Succeeded**:
 
 | Activity | Observed result |
@@ -20,6 +22,8 @@ The Fabric pipeline run view shows an overall **Succeeded** status. All five lis
 The visible sequence covers source ingestion, Bronze-to-Silver processing, Lakehouse SQL endpoint refresh, Gold loading and semantic-model refresh. This is evidence of one successful observed run; it does not establish repeatability, retry behaviour, failure recovery, schedule configuration or data reconciliation.
 
 ## 2. Semantic-model structure
+
+![Fabric semantic-model relationship diagram](evidence/semantic-model-diagram.webp)
 
 The Fabric semantic-model view is open in **Viewing mode**. The visible table list contains:
 
