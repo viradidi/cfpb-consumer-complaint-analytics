@@ -2,7 +2,7 @@
 
 An independent Microsoft Fabric analytics engineering project that transforms a historical Consumer Financial Protection Bureau (CFPB) complaint dataset into curated complaint-level data and a dimensional reporting layer.
 
-**Project status:** Implementation work exists in Microsoft Fabric. This repository now contains the Bronze-to-Silver notebook source, Gold SQL scripts and reference assets. The pipeline definition, semantic-model definition and editable Power BI report have not yet been exported into this repository.
+**Project status:** The Fabric implementation is present in the workspace. This repository contains the Bronze-to-Silver notebook source, Gold SQL scripts and reference assets. A successful pipeline run and the semantic-model structure have now been captured and documented in [Fabric workspace evidence](docs/fabric-workspace-evidence.md); the pipeline definition, semantic-model definition and editable report still need to be exported for source control.
 
 ## Business objective
 
@@ -81,6 +81,12 @@ The notebook contains several useful controls, but the current source should not
 7. **SQL naming:** the supplied Gold scripts spell the response dimension column as `company_public_repsonse`. The DDL and load procedure are internally aligned, but this typo should be corrected with a coordinated schema change before the column becomes a stable interface.
 8. **Profiling expression:** the notebook's sent-date null profiling expression currently checks the received-date source column. Correct this and rerun the profiling cell.
 
+## Fabric workspace evidence
+
+A Fabric workspace capture now records one **Succeeded** pipeline run across all five activities, including ingestion, Bronze-to-Silver transformation, SQL endpoint refresh, Gold loading and semantic-model refresh. A second capture shows the semantic model in viewing mode with the complaint fact table, seven dimensions, a `_measures` table and four named measures. See [docs/fabric-workspace-evidence.md](docs/fabric-workspace-evidence.md) for the exact observed items and evidence limitations.
+
+These captures establish the visible workspace state, not the complete pipeline configuration, model metadata, DAX logic or data reconciliation. Exportable definitions and query-level checks are still required for those claims.
+
 ## Report experience
 
 The report screenshot shared during handover shows:
@@ -107,6 +113,7 @@ The report screenshot displayed 896.9K total complaints, 97.3% timely response, 
 | `zip_code_and_state_abbreviations.pdf` | ZIP/state reference document |
 | `ZIP_Prefix_Checks.xlsx` | ZIP-prefix validation/reference workbook |
 | `architecture/cfpb-architecture.svg` | Editable logical architecture diagram |
+| `docs/fabric-workspace-evidence.md` | Captured successful pipeline run and semantic-model structure, with verification limits |
 
 ## Taxonomy and source references
 
@@ -138,11 +145,11 @@ Workspace IDs, credentials, connection strings and environment-specific secrets 
 
 The following should be added after export from the Fabric workspace:
 
-- Fabric pipeline definition and a successful/failed run history example.
-- Semantic model definition, relationships, measures and storage-mode confirmation.
-- Editable Power BI report file/project and report-page screenshots.
-- Current Gold validation outputs and reconciliation evidence.
-- DEV-to-PROD promotion/deployment evidence and environment configuration.
+- Pipeline definition and configuration export; a successful run is now captured, but failure/retry/recovery behaviour still needs evidence.
+- Semantic-model PBIP/TMDL export to inspect complete relationships, DAX formulas and storage mode beyond the visible model screenshot.
+- Editable Power BI report project and report-page screenshots committed to the repository.
+- Current Gold validation outputs and Silver-to-Gold/KPI reconciliation evidence.
+- DEV-to-PROD promotion/deployment evidence, if that workflow is implemented.
 
 **Project type:** Independent portfolio project  
 **Primary platform:** Microsoft Fabric  
